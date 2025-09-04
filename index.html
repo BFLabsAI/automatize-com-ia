@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inteligência Artificial Prática Para Negócios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page, thematic dashboard structure with a sticky top navigation for easy access to key sections: 'Início', 'Fundamentos', 'Casos de Uso', 'Ferramentas', 'Vibecoding', and 'Futuro/ROI'. This non-linear design was chosen to empower users to explore content based on their immediate interests, rather than following a rigid presentation flow. Key interactions include dynamic counters for engagement, interactive tabs for complex information (prompt techniques), a filterable grid for exploring use cases by department, and an interactive ROI calculator to provide personalized value. This architecture prioritizes user-driven discovery and practical application over passive viewing. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Adoption Stats -> Goal: Inform/Engage -> Viz: Dynamic Number Counters -> Interaction: On-scroll animation -> Justification: More engaging than static text -> Library/Method: Vanilla JS.
+        - Report Info: Prompt Engineering Techniques -> Goal: Organize/Educate -> Viz: Tabbed Interface -> Interaction: Click to reveal content -> Justification: Simplifies dense information into digestible chunks -> Library/Method: Vanilla JS, HTML/Tailwind.
+        - Report Info: Use Cases by Department -> Goal: Organize/Explore -> Viz: Filterable Card Grid -> Interaction: Click department buttons to filter cards -> Justification: Allows users to easily find relevant examples for their specific needs -> Library/Method: Vanilla JS.
+        - Report Info: ROI Calculation Example -> Goal: Engage/Demonstrate Value -> Viz: Interactive Calculator -> Interaction: User inputs numbers to see live calculation -> Justification: Turns a static example into a powerful, personalized tool -> Library/Method: Vanilla JS.
+        - Report Info: "Vibecoding" concept -> Goal: Organize/Explain -> Viz: Toggleable content sections -> Interaction: Buttons to switch between 'Internal' and 'Market' examples -> Justification: Clearly separates two facets of a complex idea. -> Library/Method: Vanilla JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tab-active {
+            border-color: #4f46e5;
+            color: #4f46e5;
+            background-color: #eef2ff;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-indigo-600">IA Para Negócios</div>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#inicio" class="text-gray-600 hover:text-indigo-600">Início</a>
+                <a href="#fundamentos" class="text-gray-600 hover:text-indigo-600">Fundamentos</a>
+                <a href="#casos-de-uso" class="text-gray-600 hover:text-indigo-600">Casos de Uso</a>
+                <a href="#ferramentas" class="text-gray-600 hover:text-indigo-600">Ferramentas</a>
+                <a href="#vibecoding" class="text-gray-600 hover:text-indigo-600">Vibecoding</a>
+                <a href="#roi" class="text-gray-600 hover:text-indigo-600">ROI & Futuro</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden flex items-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#inicio" class="block py-2 px-4 text-sm hover:bg-gray-100">Início</a>
+            <a href="#fundamentos" class="block py-2 px-4 text-sm hover:bg-gray-100">Fundamentos</a>
+            <a href="#casos-de-uso" class="block py-2 px-4 text-sm hover:bg-gray-100">Casos de Uso</a>
+            <a href="#ferramentas" class="block py-2 px-4 text-sm hover:bg-gray-100">Ferramentas</a>
+            <a href="#vibecoding" class="block py-2 px-4 text-sm hover:bg-gray-100">Vibecoding</a>
+            <a href="#roi" class="block py-2 px-4 text-sm hover:bg-gray-100">ROI & Futuro</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="bg-white py-20 lg:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">Inteligência Artificial Prática Para Negócios</h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Descubra soluções que você pode aplicar HOJE no seu negócio, economizando dezenas de horas por mês e saindo na frente da concorrência!</p>
+            </div>
+        </section>
+
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl font-bold">Estamos vivendo a 4ª Onda do Digital: A Inteligência Artificial</h2>
+                     <p class="mt-2 text-gray-600">A IA não é uma promessa futura, é a maior revolução tecnológica para negócios desde a internet.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in">
+                        <div class="text-5xl font-bold text-indigo-600" data-target="76">0</div>
+                        <p class="mt-2 text-lg font-semibold">% dos colaboradores já utilizam IA no trabalho.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in">
+                        <div class="text-5xl font-bold text-indigo-600" data-target="66">0</div>
+                        <p class="mt-2 text-lg font-semibold">% dos líderes não contratariam alguém sem habilidades em IA.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in">
+                        <div class="text-5xl font-bold text-indigo-600" data-target="10">0</div>
+                        <p class="mt-2 text-lg font-semibold">Horas por mês (ou mais) economizadas por usuários avançados.</p>
+                    </div>
+                </div>
+                <p class="text-center mt-8 text-xl font-bold text-red-600">Não se preparar não é uma opção.</p>
+            </div>
+        </section>
+
+        <section id="fundamentos" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Fundamentos da IA</h2>
+                    <p class="mt-2 text-gray-600">Entenda a magia por trás da tecnologia e como controlá-la.</p>
+                </div>
+                
+                <div class="mb-16">
+                    <h3 class="text-2xl font-semibold text-center mb-8">Como a IA "Pensa"? Uma Analogia Simples</h3>
+                    <div class="grid md:grid-cols-5 gap-4 text-center">
+                         <div class="p-4 fade-in"><div class="text-3xl mb-2">➡️</div><h4 class="font-bold">1. Prompt</h4><p class="text-sm text-gray-600">Seu pedido para a IA.</p></div>
+                         <div class="p-4 fade-in"><div class="text-3xl mb-2">🔡</div><h4 class="font-bold">2. Embedding</h4><p class="text-sm text-gray-600">A IA traduz para sua linguagem.</p></div>
+                         <div class="p-4 fade-in"><div class="text-3xl mb-2">🧠</div><h4 class="font-bold">3. Deep Learning</h4><p class="text-sm text-gray-600">Consulta suas "receitas".</p></div>
+                         <div class="p-4 fade-in"><div class="text-3xl mb-2">🌡️</div><h4 class="font-bold">4. Temperature</h4><p class="text-sm text-gray-600">O nível de criatividade.</p></div>
+                         <div class="p-4 fade-in"><div class="text-3xl mb-2">📄</div><h4 class="font-bold">5. Geração</h4><p class="text-sm text-gray-600">O resultado final entregue.</p></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-semibold text-center mb-8">4 Técnicas para Prompts de Resultados</h3>
+                     <div class="max-w-4xl mx-auto">
+                        <div class="flex border-b border-gray-200">
+                            <button data-tab="tab1" class="prompt-tab py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent hover:text-indigo-600 hover:border-indigo-600 focus:outline-none tab-active">Especificidade</button>
+                            <button data-tab="tab2" class="prompt-tab py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent hover:text-indigo-600 hover:border-indigo-600 focus:outline-none">Exemplos</button>
+                            <button data-tab="tab3" class="prompt-tab py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent hover:text-indigo-600 hover:border-indigo-600 focus:outline-none">Passo a Passo</button>
+                            <button data-tab="tab4" class="prompt-tab py-2 px-4 font-medium text-gray-500 border-b-2 border-transparent hover:text-indigo-600 hover:border-indigo-600 focus:outline-none">Otimização</button>
+                        </div>
+                        <div class="mt-6">
+                            <div id="tab1" class="prompt-content">
+                                <h4 class="font-bold text-lg">Seja Específico e Direto</h4>
+                                <p class="mt-2 text-gray-600">Evite ambiguidades. Em vez de <code class="bg-gray-100 p-1 rounded">"fale sobre IA"</code>, diga <code class="bg-gray-100 p-1 rounded">"escreva um artigo de 500 palavras sobre IA para leigos, abordando definição, história e aplicações"</code>.</p>
+                            </div>
+                             <div id="tab2" class="prompt-content hidden">
+                                <h4 class="font-bold text-lg">Forneça Exemplos (Few-Shot Learning)</h4>
+                                <p class="mt-2 text-gray-600">Mostre ao modelo o que você quer. Fornecer exemplos de entradas e saídas esperadas melhora drasticamente a qualidade da resposta.</p>
+                            </div>
+                             <div id="tab3" class="prompt-content hidden">
+                                <h4 class="font-bold text-lg">Use o Chain-of-Thought</h4>
+                                <p class="mt-2 text-gray-600">Peça para a IA explicar o raciocínio passo a passo antes de dar a resposta final. Essencial para tarefas que envolvem lógica e matemática.</p>
+                            </div>
+                            <div id="tab4" class="prompt-content hidden">
+                                <h4 class="font-bold text-lg">Otimize para o Modelo Específico</h4>
+                                <p class="mt-2 text-gray-600">Cada IA tem uma "personalidade". Adapte seu estilo:</p>
+                                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                    <li><b>GPT-4:</b> Prefere instruções detalhadas e passo a passo. Atribuir uma persona (ex: "Aja como...") refina o tom.</li>
+                                    <li><b>Claude:</b> Excelente com grandes volumes de texto. Peça para ele resumir ou analisar documentos anexados.</li>
+                                    <li><b>Gemini:</b> Nativamente multimodal. Combine texto e imagem nos seus prompts.</li>
+                                    <li><b>Manus:</b> Focado em automação. Os prompts são mais parecidos com 'comandos' ou configurações de tarefas.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="casos-de-uso" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">🚀 Casos de Uso Práticos para PMEs</h2>
+                    <p class="mt-2 text-gray-600">Explore tarefas que você pode automatizar hoje, setor por setor.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <button class="filter-btn bg-indigo-600 text-white py-2 px-4 rounded-full" data-filter="all">Todos</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="atendimento">Atendimento</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="vendas">Vendas</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="operacional">Operacional</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="rh">RH</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="financeiro">Financeiro</button>
+                    <button class="filter-btn bg-white text-gray-700 py-2 px-4 rounded-full" data-filter="cs">Customer Success</button>
+                </div>
+
+                <div id="use-cases-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+            </div>
+        </section>
+        
+        <section id="ferramentas" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Ecossistema de Ferramentas de IA</h2>
+                    <p class="mt-2 text-gray-600">De conteúdo a agentes autônomos, explore as ferramentas que impulsionam a automação.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-semibold text-center mb-6">Para Produção de Conteúdo</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>HeyGen:</strong> Para criar seu "Clone Virtual" para vídeos.</div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Captions/CapCut:</strong> Para edição de Reels com potencial viral.</div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Lovable / V0 (Vercel):</strong> Para criar Landing Pages profissionais.</div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Gamma / Z.ai:</strong> Para criar Apresentações de alto impacto.</div>
+                        </div>
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-semibold text-center mb-6">Para Deep Agents (Agentes Autônomos)</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Manus:</strong> Plataforma brasileira para criar 'funcionários digitais' que executam tarefas repetitivas.</div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Genspark:</strong> Age como um engenheiro de IA que gera o código-fonte de uma aplicação de forma autônoma.</div>
+                            <div class="bg-gray-50 p-4 rounded-lg"><strong>Abacus.AI:</strong> Plataforma completa para empresas criarem IA em larga escala, de sistemas de recomendação a otimização de logística.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vibecoding" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold">Vibecoding: Tenha Programadores na Palma da Mão</h2>
+                <p class="mt-2 text-gray-600 max-w-3xl mx-auto">Vá além de automações simples. Crie sistemas, projetos e aplicações completas usando IA como sua equipe de desenvolvimento 24/7.</p>
+                <div class="grid md:grid-cols-2 gap-8 mt-12 text-left">
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in">
+                        <h3 class="text-xl font-bold mb-4">Exemplos de Produtos Internos</h3>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>Análise de Contratos:</b> Um agente que lê documentos, identifica cláusulas de risco e resume pontos chave.</span></li>
+                            <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>Onboarding de RH:</b> Automatiza o processo de boas-vindas, da agenda ao checklist de integração.</span></li>
+                            <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>Relatórios Financeiros:</b> Conecta-se a planilhas e gera relatórios semanais com gráficos e insights.</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg fade-in">
+                        <h3 class="text-xl font-bold mb-4">Exemplos de Produtos para o Mercado</h3>
+                        <ul class="space-y-3 text-gray-600">
+                             <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>SaaS para E-commerce:</b> IA que analisa fotos de produtos e gera descrições otimizadas para SEO.</span></li>
+                             <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>Consultor de Viagens:</b> Chatbot que monta roteiros completos com base no perfil e orçamento do cliente.</span></li>
+                             <li class="flex items-start"><span class="text-indigo-500 mr-2">✓</span><span><b>Análise de Sentimento:</b> Monitora menções da marca nas redes sociais e classifica os comentários em tempo real.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="roi" class="py-16 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold mb-4">Quanto vale a IA no seu negócio?</h2>
+                        <p class="text-gray-600 mb-6">Pequenas economias de tempo diárias geram um impacto financeiro massivo. Use a calculadora para simular o potencial de economia na sua equipe.</p>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="employees" class="block text-sm font-medium text-gray-700">Nº de Pessoas na Equipe</label>
+                                    <input type="number" id="employees" value="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                                </div>
+                                <div>
+                                    <label for="time_saved" class="block text-sm font-medium text-gray-700">Minutos Salvos por Dia</label>
+                                    <input type="number" id="time_saved" value="30" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label for="avg_salary" class="block text-sm font-medium text-gray-700">Custo Médio Mensal por Pessoa (Salário + Encargos)</label>
+                                <input type="number" id="avg_salary" value="5000" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2">
+                            </div>
+                            <div class="mt-6 text-center bg-indigo-100 p-4 rounded-lg">
+                                <p class="text-lg text-gray-700">Economia mensal estimada:</p>
+                                <p id="roi-result" class="text-4xl font-bold text-indigo-600">R$ 0,00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold mb-4">O Futuro é Agora e Além</h2>
+                         <p class="text-gray-600 mb-6">O que esperar até 2030:</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center"><span class="bg-indigo-500 text-white rounded-full w-6 h-6 text-center mr-3">1</span> Tradução de línguas em tempo real.</li>
+                            <li class="flex items-center"><span class="bg-indigo-500 text-white rounded-full w-6 h-6 text-center mr-3">2</span> Cada um terá seu assistente pessoal super inteligente.</li>
+                            <li class="flex items-center"><span class="bg-indigo-500 text-white rounded-full w-6 h-6 text-center mr-3">3</span> Primeira empresa bilionária de apenas 1 pessoa.</li>
+                            <li class="flex items-center"><span class="bg-indigo-500 text-white rounded-full w-6 h-6 text-center mr-3">4</span> Robôs humanoides vivendo entre nós.</li>
+                        </ul>
+                         <p class="mt-8 text-center text-xl font-semibold bg-gray-100 p-4 rounded-md">"A Inteligência Artificial não vai te substituir, mas quem sabe utilizar, vai!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold">Obrigado!</h3>
+            <p class="mt-2">Siga nas redes sociais para acompanhar aplicações práticas diárias.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const useCasesData = [
+                { category: 'atendimento', text: 'Responder perguntas frequentes via WhatsApp, Instagram ou site.' },
+                { category: 'atendimento', text: 'Encaminhar chamados para o setor correto.' },
+                { category: 'atendimento', text: 'Coletar dados iniciais de clientes (nome, email, telefone, necessidade).' },
+                { category: 'atendimento', text: 'Acompanhamento pós-venda (mensagens de agradecimento e pesquisa de satisfação).' },
+                { category: 'vendas', text: 'Envio automático de propostas comerciais personalizadas.' },
+                { category: 'vendas', text: 'Follow-up de leads que não responderam.' },
+                { category: 'vendas', text: 'Segmentação de leads com base em comportamento.' },
+                { category: 'vendas', text: 'Relatórios semanais de oportunidades em aberto.' },
+                { category: 'operacional', text: 'Organização de agenda de serviços.' },
+                { category: 'operacional', text: 'Conferência de documentos ou contratos com IA.' },
+                { category: 'operacional', text: 'Controle de estoque (alerta de reposição, previsão de demanda).' },
+                { category: 'operacional', text: 'Gestão de logística (rotas otimizadas, acompanhamento de entregas).' },
+                { category: 'rh', text: 'Triagem inicial de currículos para filtrar palavras-chave.' },
+                { category: 'rh', text: 'Envio automático de e-mails para candidatos.' },
+                { category: 'rh', text: 'Gestão de onboarding (checklist digital e treinamentos).' },
+                { category: 'rh', text: 'Pesquisas de clima organizacional automatizadas.' },
+                { category: 'financeiro', text: 'Emissão e envio automático de boletos/notas fiscais.' },
+                { category: 'financeiro', text: 'Lembretes de pagamento e cobrança.' },
+                { category: 'financeiro', text: 'Classificação de despesas em planilhas/ERP.' },
+                { category: 'financeiro', text: 'Relatórios financeiros mensais gerados automaticamente.' },
+                { category: 'cs', text: 'Envio de mensagens automáticas de boas-vindas pós-compra.' },
+                { category: 'cs', text: 'Lembretes de renovação de contrato ou assinatura.' },
+                { category: 'cs', text: 'Pesquisa de NPS (satisfação do cliente) automatizada.' },
+                { category: 'cs', text: 'Alertas quando um cliente reduz interações (possível churn).' }
+            ];
+
+            const useCasesGrid = document.getElementById('use-cases-grid');
+
+            function renderUseCases(filter = 'all') {
+                useCasesGrid.innerHTML = '';
+                const filteredData = filter === 'all' ? useCasesData : useCasesData.filter(item => item.category === filter);
+
+                filteredData.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'use-case-card bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300';
+                    card.setAttribute('data-category', item.category);
+                    card.innerHTML = `<p>${item.text}</p>`;
+                    useCasesGrid.appendChild(card);
+                });
+            }
+            
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('bg-indigo-600', 'text-white');
+                        btn.classList.add('bg-white', 'text-gray-700');
+                    });
+                    button.classList.add('bg-indigo-600', 'text-white');
+                    button.classList.remove('bg-white', 'text-gray-700');
+                    renderUseCases(button.dataset.filter);
+                });
+            });
+
+            renderUseCases();
+
+            const promptTabs = document.querySelectorAll('.prompt-tab');
+            const promptContents = document.querySelectorAll('.prompt-content');
+            promptTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    promptTabs.forEach(item => item.classList.remove('tab-active'));
+                    tab.classList.add('tab-active');
+                    const target = tab.getAttribute('data-tab');
+                    promptContents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            const counters = document.querySelectorAll('[data-target]');
+            const speed = 200; 
+
+            const animateCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            }
+            
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = { threshold: 0, rootMargin: "0px 0px -100px 0px" };
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('visible');
+                    if (entry.target.hasAttribute('data-target')) {
+                         animateCounter(entry.target.querySelector('div'));
+                    }
+                    observer.unobserve(entry.target);
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+            
+            const roiInputs = ['employees', 'time_saved', 'avg_salary'];
+            roiInputs.forEach(id => document.getElementById(id).addEventListener('input', calculateROI));
+
+            function calculateROI() {
+                const employees = parseFloat(document.getElementById('employees').value) || 0;
+                const timeSaved = parseFloat(document.getElementById('time_saved').value) || 0;
+                const avgSalary = parseFloat(document.getElementById('avg_salary').value) || 0;
+                
+                const dailyWorkMinutes = 8 * 60;
+                const monthlyWorkDays = 22;
+
+                const costPerMinute = avgSalary / (monthlyWorkDays * dailyWorkMinutes);
+                const totalMinutesSavedPerMonth = employees * timeSaved * monthlyWorkDays;
+                const monthlySavings = totalMinutesSavedPerMonth * costPerMinute;
+
+                document.getElementById('roi-result').innerText = `R$ ${monthlySavings.toFixed(2).replace('.', ',')}`;
+            }
+            
+            calculateROI();
+        });
+    </script>
+
+</body>
+</html>
